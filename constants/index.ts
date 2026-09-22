@@ -41,6 +41,85 @@ import salad from "@/assets/images/salad.png";
 import success from "@/assets/images/success.png";
 import tomatoes from "@/assets/images/tomatoes.png";
 
+export const CATEGORIES_FILTER = [
+    {
+        id: "1",
+        name: "Burger",
+        image: burgerOne,
+    },
+    {
+        id: "2",
+        name: "Pizza",
+        image: pizzaOne,
+    },
+    {
+        id: "3",
+        name: "Fries",
+        image: fries,
+    },
+    {
+        id: "4",
+        name: "Wrap",
+        image: buritto,
+    },
+    {
+        id: "5",
+        name: "Burrito",
+        image: buritto,
+    },
+];
+
+export const POPULAR_ITEMS = [
+    {
+        id: "1",
+        name: "Cheese Burger",
+        image: burgerOne,
+        price: 5.99,
+        rating: 4.5,
+        reviews: 120,
+    },
+    {
+        id: "2",
+        name: "Veggie Pizza",
+        image: pizzaOne,
+        price: 8.99,
+        rating: 4.2,
+        reviews: 80,
+    },
+    {
+        id: "3",
+        name: "Chicken Wrap",
+        image: buritto,
+        price: 6.99,
+        rating: 4.0,
+        reviews: 60,
+    },
+    {
+        id: "4",
+        name: "Beef Burrito",
+        image: buritto,
+        price: 7.99,
+        rating: 4.5,
+        reviews: 100,
+    },
+    {
+        id: "5",
+        name: "Fries",
+        image: fries,
+        price: 3.99,
+        rating: 4.0,
+        reviews: 120,
+    },
+    {
+        id: "6",
+        name: "Onion Rings",
+        image: onionRings,
+        price: 4.99,
+        rating: 4.3,
+        reviews: 90,
+    }
+]
+
 export const CATEGORIES = [
     {
         id: "1",
