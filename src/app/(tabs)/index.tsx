@@ -43,10 +43,14 @@ export default function Index() {
           <View>
             <View className="flex flex-row justify-between w-full my-4">
               <View className="flex-start">
-                <Text className="font-bold text-primary">DELIVER TO</Text>
+                <Text className="text-sm font-semibold text-primary">DELIVER TO</Text>
                 <TouchableOpacity className="flex flex-row items-center gap-x-1 mt-0.5">
-                  <Text className="font-quicksand-medium text-dark-100">
-                    Kathmandu
+                  <Image
+                    source={images.location}
+                    className="size-5 mr-1"
+                  />
+                  <Text className="font-quicksand-bold text-dark-100">
+                    Home
                   </Text>
                   <Image
                     source={images.arrowDown}

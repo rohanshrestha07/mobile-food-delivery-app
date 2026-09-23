@@ -66,7 +66,7 @@ const TabLayout = () => {
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}
-                            title='Search'
+                            title='Explore'
                             icon={icons.search}
                         />
                     )

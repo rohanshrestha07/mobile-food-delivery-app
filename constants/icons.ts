@@ -7,6 +7,7 @@ import bell from '@/assets/icons/bell.png'
 import star from '@/assets/icons/star.png'
 import heart from '@/assets/icons/heart.png'
 import plus from '@/assets/icons/plus.png'
+import arrowback from '@/assets/icons/arrow-back.png'
 
 export default {
     home,
@@ -18,4 +19,5 @@ export default {
     star,
     heart,
     plus,
+    arrowback,
 }
