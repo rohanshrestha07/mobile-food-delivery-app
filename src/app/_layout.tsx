@@ -1,7 +1,11 @@
-import { SplashScreen, Stack } from "expo-router";
-import './globals.css';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFonts } from "expo-font";
-import { useEffect } from "react";
+import { SplashScreen, Stack } from "expo-router";
+import { useEffect, useState } from "react";
+import "./globals.css";
+
+const ONBOARDING_COMPLETE_KEY = "food_delivery.onboarding.complete";
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, error] = useFonts({
@@ -11,11 +15,27 @@ export default function RootLayout() {
     "Quicksand-Light": require("../../assets/fonts/Quicksand-Light.ttf"),
     "Quicksand-Regular": require("../../assets/fonts/Quicksand-Regular.ttf"),
   });
+  const [onboardingComplete, setOnboardingComplete] = useState<boolean | null>(
+    null,
+  );
+
+  useEffect(() => {
+    AsyncStorage.getItem(ONBOARDING_COMPLETE_KEY)
+      .then((value) => setOnboardingComplete(value === "true"))
+      .catch(() => setOnboardingComplete(false));
+  }, []);
 
   useEffect(() => {
     if (error) throw error;
-    if (fontsLoaded) SplashScreen.hideAsync();
-  }, [fontsLoaded, error]);
+    if (fontsLoaded && onboardingComplete !== null) SplashScreen.hideAsync();
+  }, [fontsLoaded, error, onboardingComplete]);
 
-  return <Stack screenOptions={{ headerShown: false }} />;
+  if (!fontsLoaded || onboardingComplete === null) return null;
+
+  return (
+    <Stack
+      initialRouteName={onboardingComplete ? "(tabs)" : "onboarding"}
+      screenOptions={{ headerShown: false }}
+    />
+  );
 }

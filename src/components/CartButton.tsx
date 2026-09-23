@@ -1,6 +1,7 @@
 import { View, Text, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
 import icons from '../../constants/icons';
+import { router } from 'expo-router';
 
 const CartButton = () => {
     const totalItems = 10;
@@ -8,7 +9,7 @@ const CartButton = () => {
     return (
         <TouchableOpacity
             className='cart-btn'
-            onPress={() => { }}
+            onPress={() => router.push('/cart')}
         >
             <Image
                 source={icons.bag}
