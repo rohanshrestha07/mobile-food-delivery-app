@@ -31,7 +31,7 @@ const TabLayout = () => {
                 tabBarStyle: {
                     position: 'absolute',
                     minHeight: 80,
-                    bottom: 40,
+                    bottom: 30,
                     borderRadius: 50,
                     marginHorizontal: 20,
                     backgroundColor: 'white',

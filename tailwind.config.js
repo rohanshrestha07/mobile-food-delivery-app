@@ -8,7 +8,7 @@ module.exports = {
       colors: {
         primary: "#FE8C00",
         white: {
-          Default: "#FFFFFF",
+          DEFAULT: "#FFFFFF",
           100: "#fafafa",
           200: "#FE8C00",
         },

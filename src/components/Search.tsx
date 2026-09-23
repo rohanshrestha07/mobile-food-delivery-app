@@ -20,20 +20,20 @@ const Search = () => {
     };
 
     return (
-        <View className="flex flex-row items-center justify-between w-full px-4 rounded-xl bg-gray-50 border border-gray-100 mt-5 py-2 shadow-md shadow-dark-100/70">
-        <View className="flex-1 flex flex-row items-center justify-start z-50">
-            <Image source={icons.search} className="size-5" />
-            <TextInput
-            value={searchQuery}
-            onChangeText={handleSearch}
-            placeholder="Search"
-            className="text-sm font-quicksand text-dark-100 ml-2 flex-1"
-            />
-        </View>
+        <View className="flex flex-row items-center justify-between w-full px-4 rounded-3xl bg-gray-50 border border-gray-100 mt-5 py-2 shadow-md shadow-dark-100/70">
+            <View className="flex-1 flex flex-row items-center justify-start z-50">
+                <Image source={icons.search} className="size-5" />
+                <TextInput
+                    value={searchQuery}
+                    onChangeText={handleSearch}
+                    placeholder="Search"
+                    className="text-sm font-quicksand text-dark-100 ml-2 flex-1"
+                />
+            </View>
 
-        <TouchableOpacity className="">
-            <Image source={icons.filter} className="size-5" />
-        </TouchableOpacity>
+            <TouchableOpacity className="">
+                <Image source={icons.filter} className="size-5" tintColor="#000000" />
+            </TouchableOpacity>
         </View>
     );
 };
