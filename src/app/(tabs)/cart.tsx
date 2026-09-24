@@ -77,14 +77,16 @@ export default function Cart() {
       >
         <View className="mb-7 mt-4 flex-row items-center justify-between">
           <View className="flex-row items-center gap-4">
-            <TouchableOpacity onPress={() => router.back()}>
+            <Pressable
+              onPress={() => router.back()}
+              className="size-10 items-center justify-center rounded-full bg-white"
+            >
               <Image
                 source={icons.arrowback}
-                className="size-6"
-                tintColor="#000000"
-                resizeMode="contain"
+                className="size-5"
+                tintColor="#181C2E"
               />
-            </TouchableOpacity>
+            </Pressable>
             <Text className="mt-1 text-2xl font-quicksand-bold text-dark-100">
               Your cart
             </Text>

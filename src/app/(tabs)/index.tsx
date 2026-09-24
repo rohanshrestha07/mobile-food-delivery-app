@@ -1,6 +1,9 @@
-import { CategoryCard } from "@/components/CategoryCard";
+import CartButton from "@/components/CartButton";
+import CategoryFilter from "@/components/CategoryFilter";
 import { ItemCard } from "@/components/ItemCard";
+import NotificationButton from "@/components/NotificationButton";
 import Search from "@/components/Search";
+import { router } from "expo-router";
 import {
   FlatList,
   Image,
@@ -12,16 +15,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Fragment } from "react/jsx-runtime";
-import {
-  CATEGORIES_FILTER,
-  images,
-  offers,
-  POPULAR_ITEMS,
-} from "../../../constants";
-import icons from "../../../constants/icons";
-import CartButton from "@/components/CartButton";
-import NotificationButton from "@/components/NotificationButton";
-import CategoryFilter from "@/components/CategoryFilter";
+import { images, offers, POPULAR_ITEMS } from "../../../constants";
 
 export default function Index() {
   const { width } = useWindowDimensions();
@@ -43,12 +37,11 @@ export default function Index() {
           <View>
             <View className="flex flex-row justify-between w-full my-4">
               <View className="flex-start">
-                <Text className="text-sm font-semibold text-primary">DELIVER TO</Text>
+                <Text className="text-sm font-semibold text-primary">
+                  DELIVER TO
+                </Text>
                 <TouchableOpacity className="flex flex-row items-center gap-x-1 mt-0.5">
-                  <Image
-                    source={images.location}
-                    className="size-5 mr-1"
-                  />
+                  <Image source={images.location} className="size-5 mr-1" />
                   <Text className="font-quicksand-bold text-dark-100">
                     Home
                   </Text>
@@ -60,8 +53,8 @@ export default function Index() {
                 </TouchableOpacity>
               </View>
               <View className="flex flex-row items-center gap-4">
-                <NotificationButton/>
-                <CartButton/>
+                <NotificationButton />
+                <CartButton />
               </View>
             </View>
 
@@ -89,7 +82,9 @@ export default function Index() {
                                 resizeMode="contain"
                               />
                             </View>
-                            <View className={`offer-card__info ${isEven ? 'pl-10' : 'pr-10'}`}>
+                            <View
+                              className={`offer-card__info ${isEven ? "pl-10" : "pr-10"}`}
+                            >
                               <Text className="h1-bold text-white leading-tight">
                                 {item.title}
                               </Text>
@@ -117,13 +112,15 @@ export default function Index() {
                 <Text className="text-xl font-quicksand-bold text-dark-100">
                   Categories
                 </Text>
-                <TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => router.push("/categories" as never)}
+                >
                   <Text className="text-base font-quicksand-bold text-primary">
                     See all
                   </Text>
                 </TouchableOpacity>
               </View>
-              <CategoryFilter/>
+              <CategoryFilter />
             </View>
 
             <View className="flex flex-row items-center justify-between">

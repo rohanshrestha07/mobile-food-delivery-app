@@ -47,14 +47,16 @@ export default function Search() {
           <View>
             <View className="mb-5 mt-4 flex-row items-center justify-between">
               <View className="flex-row items-center gap-4">
-                <TouchableOpacity onPress={() => router.back()}>
-                  <Image
+                <Pressable
+                    onPress={() => router.back()}
+                    className="size-10 items-center justify-center rounded-full bg-white"
+                >
+                    <Image
                     source={icons.arrowback}
-                    className="size-6"
-                    tintColor="#000000"
-                    resizeMode="contain"
-                  />
-                </TouchableOpacity>
+                    className="size-5"
+                    tintColor="#181C2E"
+                    />
+                </Pressable>
                 <Text className="mt-1 text-2xl font-quicksand-bold text-dark-100">
                   Explore Menu
                 </Text>
@@ -85,13 +87,13 @@ export default function Search() {
             </View>
 
             {/* <View className="mt-6 flex-row items-center justify-between">
-                            <Text className="text-xl font-quicksand-bold text-dark-100">
-                                Categories
-                            </Text>
-                            <Text className="font-quicksand-semibold text-primary">
-                                {filteredItems.length} dishes
-                            </Text>
-                        </View> */}
+                <Text className="text-xl font-quicksand-bold text-dark-100">
+                    Categories
+                </Text>
+                <Text className="font-quicksand-semibold text-primary">
+                    {filteredItems.length} dishes
+                </Text>
+            </View> */}
             <FlatList
               data={categories}
               horizontal

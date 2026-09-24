@@ -23,7 +23,7 @@ export default function Profile() {
         <View className="mb-7 mt-4 flex-row items-center justify-between">
           <View>
             <Text className="mt-1 text-2xl font-quicksand-bold text-dark-100">
-              My profile
+              Profile
             </Text>
           </View>
           <Pressable className="size-11 items-center justify-center rounded-full bg-white">
@@ -44,10 +44,10 @@ export default function Profile() {
             />
           </View>
           <Text className="mt-3 text-2xl font-quicksand-bold text-white">
-            Alex Morgan
+            Rohan Shrestha
           </Text>
           <Text className="mt-1 font-quicksand-medium text-orange-100">
-            alex.morgan@email.com
+            rohanxtha2060@email.com
           </Text>
           <View className="mt-5 flex-row rounded-2xl bg-white/15 px-5 py-3">
             <View className="items-center px-4">
