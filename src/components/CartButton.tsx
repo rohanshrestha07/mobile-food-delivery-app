@@ -2,9 +2,11 @@ import { View, Text, TouchableOpacity, Image } from 'react-native'
 import React from 'react'
 import icons from '../../constants/icons';
 import { router } from 'expo-router';
+import { useCartStore } from '../../store/cart.store';
 
 const CartButton = () => {
-    const totalItems = 10;
+    const { getTotalItems } = useCartStore();
+    const totalItems = getTotalItems();
 
     return (
         <TouchableOpacity

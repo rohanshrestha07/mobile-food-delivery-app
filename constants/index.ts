@@ -75,6 +75,7 @@ export const POPULAR_ITEMS = [
     {
         id: "1",
         name: "Cheese Burger",
+        detail: "Classic · Regular",
         image: burgerOne,
         price: 5.99,
         rating: 4.5,
@@ -83,6 +84,7 @@ export const POPULAR_ITEMS = [
     {
         id: "2",
         name: "Veggie Pizza",
+        detail: "Medium · Thin crust",
         image: pizzaOne,
         price: 8.99,
         rating: 4.2,
@@ -91,6 +93,7 @@ export const POPULAR_ITEMS = [
     {
         id: "3",
         name: "Chicken Wrap",
+        detail: "Spicy · Extra sauce",
         image: buritto,
         price: 6.99,
         rating: 4.0,
@@ -99,6 +102,7 @@ export const POPULAR_ITEMS = [
     {
         id: "4",
         name: "Beef Burrito",
+        detail: "Large · Extra cheese",
         image: buritto,
         price: 7.99,
         rating: 4.5,
@@ -107,6 +111,7 @@ export const POPULAR_ITEMS = [
     {
         id: "5",
         name: "Fries",
+        detail: "Crispy · Golden",
         image: fries,
         price: 3.99,
         rating: 4.0,
@@ -115,6 +120,7 @@ export const POPULAR_ITEMS = [
     {
         id: "6",
         name: "Onion Rings",
+        detail: "Crispy · Golden",
         image: onionRings,
         price: 4.99,
         rating: 4.3,

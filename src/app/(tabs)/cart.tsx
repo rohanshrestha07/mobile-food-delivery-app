@@ -1,54 +1,73 @@
-import { useState } from "react";
-import { Image, Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { router } from "expo-router";
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { images } from "../../../constants";
-import { router } from "expo-router";
 import icons from "../../../constants/icons";
+import { useCartStore } from "../../../store/cart.store";
 
-const initialItems = [
-  {
-    id: "1",
-    name: "Cheese Burger",
-    detail: "Classic · Regular",
-    price: 5.99,
-    image: images.burgerOne,
-    quantity: 1,
-  },
-  {
-    id: "2",
-    name: "Veggie Pizza",
-    detail: "Medium · Thin crust",
-    price: 8.99,
-    image: images.pizzaOne,
-    quantity: 1,
-  },
-  {
-    id: "3",
-    name: "Chicken Wrap",
-    detail: "Spicy · Extra sauce",
-    price: 6.99,
-    image: images.buritto,
-    quantity: 1,
-  },
-];
+// const initialItems = [
+//   {
+//     id: "1",
+//     name: "Cheese Burger",
+//     detail: "Classic · Regular",
+//     price: 5.99,
+//     image: images.burgerOne,
+//     quantity: 1,
+//   },
+//   {
+//     id: "2",
+//     name: "Veggie Pizza",
+//     detail: "Medium · Thin crust",
+//     price: 8.99,
+//     image: images.pizzaOne,
+//     quantity: 1,
+//   },
+//   {
+//     id: "3",
+//     name: "Chicken Wrap",
+//     detail: "Spicy · Extra sauce",
+//     price: 6.99,
+//     image: images.buritto,
+//     quantity: 1,
+//   },
+// ];
 
 export default function Cart() {
-  const [items, setItems] = useState(initialItems);
-  const subtotal = items.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  );
-  const delivery = items.length ? 2.99 : 0;
+  // const [items, setItems] = useState(initialItems);
+  // const subtotal = items.reduce(
+  //   (total, item) => total + item.price * item.quantity,
+  //   0,
+  // );
+  // const delivery = items.length ? 2.99 : 0;
 
-  const updateQuantity = (id: string, change: number) => {
-    setItems((current) =>
-      current
-        .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity + change } : item,
-        )
-        .filter((item) => item.quantity > 0),
-    );
-  };
+  // const updateQuantity = (id: string, change: number) => {
+  //   setItems((current) =>
+  //     current
+  //       .map((item) =>
+  //         item.id === id ? { ...item, quantity: item.quantity + change } : item,
+  //       )
+  //       .filter((item) => item.quantity > 0),
+  //   );
+  // };
+
+  const {
+    items,
+    getTotalItems,
+    getTotalPrice,
+    increaseQty,
+    decreaseQty,
+    removeItem,
+  } = useCartStore();
+  const subtotal = getTotalPrice();
+  const delivery = items.length ? 2.99 : 0;
+  const totalItems = getTotalItems();
 
   return (
     <SafeAreaView className="flex-1 bg-amber-50">
@@ -58,9 +77,7 @@ export default function Cart() {
       >
         <View className="mb-7 mt-4 flex-row items-center justify-between">
           <View className="flex-row items-center gap-4">
-            <TouchableOpacity
-              onPress={() => router.back()}
-            >
+            <TouchableOpacity onPress={() => router.back()}>
               <Image
                 source={icons.arrowback}
                 className="size-6"
@@ -74,82 +91,83 @@ export default function Cart() {
           </View>
           <View className="rounded-full bg-white px-4 py-2">
             <Text className="font-quicksand-bold text-primary">
-              {items.length} items
+              {totalItems} items
             </Text>
           </View>
         </View>
 
         {items.length ? (
-          items.map((item) => (
-            <View
-              key={item.id}
-              className="mb-4 flex-row items-center rounded-2xl bg-white p-3 shadow-sm"
-            >
-              <View className="size-24 items-center justify-center rounded-xl bg-orange-50">
-                <Image
-                  source={item.image}
-                  className="size-20"
-                  resizeMode="contain"
-                />
-              </View>
-              <View className="ml-3 flex-1">
-                <View className="flex-row items-center justify-between">
-                  <Text
-                    className="text-lg font-quicksand-bold text-dark-100"
-                    numberOfLines={1}
-                  >
-                    {item.name}
-                  </Text>
-                  <Pressable
-                    onPress={() =>
-                      setItems((current) =>
-                        current.filter((entry) => entry.id !== item.id),
-                      )
-                    }
-                  >
-                    <Image
-                      source={images.trash}
-                      className="size-4"
-                      tintColor="#878787"
-                    />
-                  </Pressable>
+          items.map((item) => {
+            const customizations = item.customizations ?? [];
+            const itemKey = `${item.id}-${customizations.map((customization) => customization.id).join("-")}`;
+
+            return (
+              <View
+                key={itemKey}
+                className="mb-4 flex-row items-center rounded-2xl bg-white p-3 shadow-sm"
+              >
+                <View className="size-24 items-center justify-center rounded-xl bg-orange-50">
+                  <Image
+                    source={item.image}
+                    className="size-20"
+                    resizeMode="contain"
+                  />
                 </View>
-                <Text className="mt-1 font-quicksand-medium text-gray-200">
-                  {item.detail}
-                </Text>
-                <View className="mt-2 flex-row items-center justify-between">
-                  <Text className="mt-2 text-lg font-quicksand-bold text-primary">
-                    ${item.price.toFixed(2)}
-                  </Text>
-                  <View className="flex-row items-center rounded-full bg-orange-50 p-1">
-                    <Pressable
-                      onPress={() => updateQuantity(item.id, -1)}
-                      className="size-7 items-center justify-center rounded-full bg-white"
+                <View className="ml-3 flex-1">
+                  <View className="flex-row items-center justify-between">
+                    <Text
+                      className="text-lg font-quicksand-bold text-dark-100"
+                      numberOfLines={1}
                     >
-                      <Image
-                        source={images.minus}
-                        className="w-3 h-1"
-                        tintColor="#181C2E"
-                      />
-                    </Pressable>
-                    <Text className="w-7 text-center font-quicksand-bold text-dark-100">
-                      {item.quantity}
+                      {item.name}
                     </Text>
                     <Pressable
-                      onPress={() => updateQuantity(item.id, 1)}
-                      className="size-7 items-center justify-center rounded-full bg-primary"
+                      onPress={() => removeItem(item.id, customizations)}
                     >
                       <Image
-                        source={images.plus}
-                        className="size-3"
-                        tintColor="#FFFFFF"
+                        source={images.trash}
+                        className="size-4"
+                        tintColor="#878787"
                       />
                     </Pressable>
                   </View>
+                  <Text className="mt-1 font-quicksand-medium text-gray-200">
+                    {item.detail ?? "Standard"}
+                  </Text>
+                  <View className="mt-2 flex-row items-center justify-between">
+                    <Text className="mt-2 text-lg font-quicksand-bold text-primary">
+                      ${item.price.toFixed(2)}
+                    </Text>
+                    <View className="flex-row items-center rounded-full bg-orange-50 p-1">
+                      <Pressable
+                        onPress={() => decreaseQty(item.id, customizations)}
+                        className="size-7 items-center justify-center rounded-full bg-white"
+                      >
+                        <Image
+                          source={images.minus}
+                          className="w-3 h-1"
+                          tintColor="#181C2E"
+                        />
+                      </Pressable>
+                      <Text className="w-7 text-center font-quicksand-bold text-dark-100">
+                        {item.quantity}
+                      </Text>
+                      <Pressable
+                        onPress={() => increaseQty(item.id, customizations)}
+                        className="size-7 items-center justify-center rounded-full bg-primary"
+                      >
+                        <Image
+                          source={images.plus}
+                          className="size-3"
+                          tintColor="#FFFFFF"
+                        />
+                      </Pressable>
+                    </View>
+                  </View>
                 </View>
               </View>
-            </View>
-          ))
+            );
+          })
         ) : (
           <View className="items-center rounded-2xl bg-white px-8 py-16">
             <Image
@@ -164,7 +182,7 @@ export default function Cart() {
               Add something delicious from the menu.
             </Text>
             <Pressable
-              onPress={() => router.push('/search')}
+              onPress={() => router.push("/search")}
               className="mt-5 h-14 w-full items-center justify-center rounded-full bg-primary"
             >
               <Text className="font-quicksand-bold text-white">

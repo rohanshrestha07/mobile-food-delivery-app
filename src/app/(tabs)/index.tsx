@@ -34,7 +34,7 @@ export default function Index() {
         columnWrapperStyle={{ gap: 12 }}
         renderItem={({ item }) => (
           <View className="flex-1">
-            <ItemCard item={item} onPress={() => {}} />
+            <ItemCard item={item} />
           </View>
         )}
         contentContainerClassName="pb-32 px-5"
